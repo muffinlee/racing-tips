@@ -7,8 +7,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang HK","Noto Sans HK","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:28px 16px 56px}h1{font-size:clamp(26px,5vw,38px);line-height:1.25;margin:0 0 6px}h2{font-size:20px;margin:0 0 4px}
 p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tabs button,.seg button{font:inherit;font-size:15px;padding:8px 16px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
-button[aria-pressed=true]{background:var(--acc)!important;color:var(--accink)!important;border-color:var(--acc)!important}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tabs a,.seg button{text-decoration:none;display:inline-flex;align-items:center;font:inherit;font-size:15px;padding:8px 16px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true],.tabs a[aria-current]{background:var(--acc)!important;color:var(--accink)!important;border-color:var(--acc)!important}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
 .row{display:grid;grid-template-columns:76px 1fr 118px;gap:10px;align-items:center;min-height:40px}.trk{position:relative;height:18px;border-left:1px solid var(--mut)}.fill{position:absolute;left:0;top:0;height:18px;background:var(--bar);border-radius:0 4px 4px 0}.exp{position:absolute;top:-5px;height:28px;width:3px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
 .val{font-variant-numeric:tabular-nums;font-size:15px}.val small{color:var(--mut);font-size:13px}
@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:var(--acc)!important;color:var(--accink)!im
 <h1>電台賽馬貼士對數簿</h1>
 <p>「雷霆搏擊」主持每個賽日嘅膽馬同配腳，逐條對返馬會賽果。</p>
 <p class="mut" id="cov"></p>
-<div class="tabs" id="tabs" role="group" aria-label="選擇馬季"></div>
+<nav class="tabs" id="tabs" aria-label="選擇馬季"></nav>
 <section><h2 id="ct"></h2><p class="mut" id="lead" aria-live="polite"></p>
 <div class="seg" id="seg" role="group" aria-label="選擇成績"></div><div id="chart"></div>
 <div class="key"><span><i class="k1"></i>實際</span><span><i class="k2"></i>賠率預期</span><span>藍條過咗直線，即係好過市場預期。</span></div></section>
@@ -45,7 +45,7 @@ const cur=()=>D.filter(r=>se==='全部'||r[1]===se);
 function stats(){const a=cur().filter(OK),w=[...new Set(a.map(r=>r[2]))];return{h:w.map(x=>st(x,a.filter(r=>r[2]===x))),t:st('全體',a)}}
 function btns(box,items,val,cb){box.replaceChildren(...items.map(([k,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',k===val);b.onclick=()=>cb(k);return b}))}
 function draw(){const c=cur(),S=stats();
- btns($('tabs'),SE.map(s=>[s,s==='全部'?'全部馬季':s]),se,k=>{se=k;lim=50;draw()});btns($('seg'),Object.entries(M).map(([k,v])=>[k,v[0]]),mt,k=>{mt=k;draw()});
+ $('tabs').replaceChildren(...SE.map(k=>{const a=el('a','',k==='全部'?'全部馬季':k);a.href=k==='全部'?'#all':'#'+k.replace('/','-');if(k===se)a.setAttribute('aria-current','page');return a}));btns($('seg'),Object.entries(M).map(([k,v])=>[k,v[0]]),mt,k=>{mt=k;draw()});
  $('ct').textContent=(se==='全部'?'全部馬季':se+' 馬季')+'：'+M[mt][0];const h=[...S.h].sort((a,b)=>b[mt]-a[mt]),big=h.filter(x=>x.n>=(se==='全部'?50:25)),e=M[mt][1];
  $('lead').textContent=big.length?`${big[0].who}最高，${pc(big[0][mt])}；賠率預期 ${pc(big[0][e])}。全體 ${pc(S.t[mt])}，賠率預期 ${pc(S.t[e])}。`:'';
  const mx=Math.max(...h.map(x=>Math.max(x[mt],x[e])))*1.05;
@@ -57,5 +57,5 @@ function tips(){const w=$('who').value,rs=$('res').value,q=$('q').value.trim();c
  $('cnt').textContent=`${F.length.toLocaleString()} 條，正顯示 ${Math.min(lim,F.length)} 條`;const hd=el('thead'),t=el('tr');['日期','主持','場次','膽馬','配腳','賠率','名次','獨贏','位置','連贏','位置Q'].forEach((x,i)=>t.append(el('th',[0,1,3,4].includes(i)?'l':'',x)));hd.append(t);const tb=el('tbody');
  F.slice(0,lim).forEach(r=>{const o=OK(r),R=el('tr'),m=v=>v>0?'$'+v.toLocaleString():'–';[[r[0],'l'],[r[2],'l'],[r[3]],[r[4]+' '+r[5],'l'],[r[7]||r[6],'l'],...(o?[[r[9]],[r[10]],[m(r[11])],[m(r[12])],[m(r[14])],[m(r[15])]]:[[r[8],'l']])].forEach(([v,c],i)=>{const d=el('td',c||'',v);if(!o&&i===5)d.colSpan=6;R.append(d)});tb.append(R)});$('tips').replaceChildren(hd,tb);$('more').hidden=lim>=F.length}
 const ds=[...new Set(D.map(r=>r[0]))].sort();$('cov').textContent=`${ds[0]} 至 ${ds[ds.length-1]}，${ds.length} 個賽日，${D.length.toLocaleString()} 條貼士。`;
-$('who').append(new Option('全部',''),...[...new Set(D.map(r=>r[2]))].map(x=>new Option(x,x)));['who','res','q'].forEach(i=>$(i).addEventListener('input',()=>{lim=50;tips()}));$('more').onclick=()=>{lim+=50;tips()};draw();
+$('who').append(new Option('全部',''),...[...new Set(D.map(r=>r[2]))].map(x=>new Option(x,x)));['who','res','q'].forEach(i=>$(i).addEventListener('input',()=>{lim=50;tips()}));$('more').onclick=()=>{lim+=50;tips()};const route=()=>{const h=location.hash.slice(1).replace('-','/');se=SE.includes(h)?h:'全部';lim=50;draw()};addEventListener('hashchange',route);route();
 </script></body></html>

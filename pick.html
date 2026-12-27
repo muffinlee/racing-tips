@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>揀五隻唔會贏</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="入臨場獨贏賠率，即刻揀出五隻最唔似會贏嘅馬。">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17211b;--mut:#5b675f;--line:#d9dfd9;--acc:#14532d;--accink:#fff;--pick:#dff0e4;--foc:#257de0;--warn:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--card:#191f1b;--ink:#ecf1ed;--mut:#a0aca4;--line:#3a463e;--acc:#8fd3a8;--accink:#0d1a12;--pick:#1f3a29;--foc:#338ced;--warn:#f2978f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang HK","Noto Sans HK","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:22px 16px 48px}h1{font-size:28px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;margin:0 0 6px}p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{display:grid;grid-template-columns:34px 1fr;align-items:center;border:1px solid var(--line);border-radius:8px;padding-left:10px;min-height:50px}.c b{font-size:18px;font-variant-numeric:tabular-nums}
+.c input{width:100%;height:48px;border:0;background:none;color:inherit;font:inherit;font-size:20px;text-align:right;padding:0 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.c.p{background:var(--pick);border-color:var(--acc)}.c.x{opacity:.6}.c.x input{text-decoration:line-through}.c.bad{border-color:var(--warn)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--foc);outline-offset:1px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.nums span{background:var(--acc);color:var(--accink);border-radius:8px;min-width:54px;padding:6px 10px;text-align:center;font-size:26px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}.nums small{display:block;font-size:13px;font-weight:400}
+button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.bar{display:flex;gap:10px;margin-top:12px}
+textarea{width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}summary{cursor:pointer;min-height:36px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}tr.on td{font-weight:700;background:var(--pick)}ul{padding-left:20px;margin:0}li{margin:5px 0}
+</style></head><body><main>
+<h1>揀五隻唔會贏</h1><p>開跑前約 2 分鐘，入每隻馬嘅獨贏賠率。退出馬留空。</p>
+<section id="out" aria-live="polite"></section>
+<section><h2>獨贏賠率</h2><div class="grid" id="g"></div><div class="bar"><button id="clr">清除，入下一場</button></div>
+<details style="margin-top:12px"><summary>一次過貼晒</summary><p class="mut">由 1 號馬開始順次序，用空格分開；退出馬打「-」。例如：3.5 12 - 28 7.1</p><textarea id="t" rows="2" aria-label="順次序貼賠率"></textarea><div class="bar"><button id="ap">填入</button></div></details></section>
+<section><h2>幾時值得玩</h2><p class="mut">睇五隻入面最熱嗰隻嘅賠率。數字係 2019/20 至 2026/27 馬季用最終賠率計嘅結果。</p><table id="b"></table></section>
+<section><h2>點樣揀</h2><ul><li>剔走最冷嗰隻，再揀之後最冷嘅五隻。同為最冷嘅馬會一齊剔走。</li><li>2 分鐘前嘅賠率未係最終。按 20 場賽事嘅賠率變動推算，整體命中率約 83%，用最終賠率就約 85%。</li><li>「最冷」用你入嘅賠率計，最終最冷嘅馬可能會變。</li><li>過往成績唔保證將來。只供朋友之間玩。</li></ul></section>
+</main><script>
+const B=[[0,10,602,.6611],[10,15,1616,.8119],[15,20,1447,.8542],[20,30,1414,.9024],[30,40,553,.9331],[40,1e9,502,.9622]];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},pc=v=>(v*100).toFixed(1)+'%',I=[];
+for(let i=1;i<=14;i++){const l=el('label','c'),n=el('input');n.inputMode='decimal';n.autocomplete='off';n.setAttribute('aria-label',i+' 號馬賠率');n.enterKeyHint='next';n.oninput=go;n.onkeydown=e=>{if(e.key==='Enter'&&I[i])I[i].focus()};l.append(el('b','',i),n);$('g').append(l);I.push(n)}
+function pick(o){const mx=Math.max(...o.map(x=>x.v)),cold=o.filter(x=>x.v===mx),rest=o.filter(x=>x.v<mx).sort((a,b)=>b.v-a.v||a.h-b.h);return{cold,five:rest.slice(0,5),tie:rest[5]&&rest[5].v===rest[4].v?rest.filter(x=>x.v===rest[4].v):null}}
+function go(){const s=I.map(n=>n.value.trim().replace(',','.')),o=[],bad=[];s.forEach((x,i)=>{if(!x)return;const v=Number(x);v>=1&&v<10000?o.push({h:i+1,v}):bad.push(i+1)});
+ try{localStorage.setItem('pick5',JSON.stringify(s))}catch(e){}
+ I.forEach((n,i)=>n.parentNode.className='c'+(bad.includes(i+1)?' bad':''));const O=$('out');let band=-1;O.replaceChildren();
+ const msg=(h,p)=>O.append(el('h2','',h),el('p','mut',p));
+ if(bad.length)msg(bad.join('、')+' 號嘅賠率唔啱','請輸入 1 或以上嘅數字，例如 12 或 3.5。');
+ else if(!o.length)msg('等你入賠率','入齊所有出賽馬匹先會準。');
+ else{const r=pick(o);if(r.five.length<5)msg('仲未夠馬','已入 '+o.length+' 隻。剔走最冷之後，最少要有五隻。');
+ else{r.five.forEach(x=>I[x.h-1].parentNode.classList.add('p'));r.cold.forEach(x=>I[x.h-1].parentNode.classList.add('x'));
+  const m=r.five[4].v;band=B.findIndex(b=>m>=b[0]&&m<b[1]);O.append(el('h2','','揀呢五隻'));const d=el('div','nums');[...r.five].sort((a,b)=>a.h-b.h).forEach(x=>{const q=el('span','',x.h);q.append(el('small','',x.v+' 倍'));d.append(q)});O.append(d);
+  const p=B[band][3];O.append(el('p','','過往同類場次，五隻全部唔贏：'+pc(p)+'。'+(p<.8?'勝算偏低，可以跳過就跳過。':p>=.9?'勝算高，值得玩。':'勝算中等。')));
+  O.append(el('p','mut','已入 '+o.length+' 隻馬。最冷而唔揀：'+r.cold.map(x=>x.h+' 號（'+x.v+' 倍）').join('、')+'。'+(r.tie?'第五隻有同賠率：'+r.tie.map(x=>x.h).sort((a,b)=>a-b).join('、')+' 號，可以自己揀。':'')+(o.length<7?'少過 7 隻馬嘅場次未測試過。':'')))}}
+ const T=$('b'),h=el('tr');['五隻中最熱','場數','全部唔贏'].forEach(x=>h.append(el('th','',x)));T.replaceChildren(h,...B.map((b,i)=>{const t=el('tr',i===band?'on':'');[(b[0]?b[1]<1e8?b[0]+' 至 '+b[1]+' 倍以下':b[0]+' 倍或以上':'低過 '+b[1]+' 倍'),b[2].toLocaleString(),pc(b[3])].forEach(x=>t.append(el('td','',x)));return t}))}
+const put=a=>{I.forEach((n,i)=>n.value=a[i]&&!/^[-–xX]$/.test(a[i])?a[i]:'');go()};
+$('clr').onclick=()=>{put([]);$('t').value='';I[0].focus()};$('ap').onclick=()=>{const a=$('t').value.trim().split(/[\s、，]+/);if(a[0])put(a)};
+try{put(JSON.parse(localStorage.getItem('pick5'))||[])}catch(e){go()}
+</script></body></html>

@@ -10,18 +10,19 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{display:grid;grid-template-columns:34px 1fr;align-items:center;border:1px solid var(--line);border-radius:8px;padding-left:10px;min-height:50px}.c b{font-size:18px;font-variant-numeric:tabular-nums}
 .c input{width:100%;height:48px;border:0;background:none;color:inherit;font:inherit;font-size:20px;text-align:right;padding:0 12px;border-radius:8px;font-variant-numeric:tabular-nums}
 .c.p{background:var(--pick);border-color:var(--acc)}.c.x{opacity:.6}.c.x input{text-decoration:line-through}.c.bad{border-color:var(--warn)}
-input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--foc);outline-offset:1px}
+a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--foc);outline-offset:1px}
 .nums{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.nums span{background:var(--acc);color:var(--accink);border-radius:8px;min-width:54px;padding:6px 10px;text-align:center;font-size:26px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}.nums small{display:block;font-size:13px;font-weight:400}
-button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.bar{display:flex;gap:10px;margin-top:12px}
+button{font:inherit;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}.main{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}#src{margin:10px 0 0}#src:empty{display:none}
 textarea{width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}summary{cursor:pointer;min-height:36px}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}tr.on td{font-weight:700;background:var(--pick)}ul{padding-left:20px;margin:0}li{margin:5px 0}
 </style></head><body><main>
-<h1>揀五隻唔會贏</h1><p>開跑前約 2 分鐘，入每隻馬嘅獨贏賠率。退出馬留空。</p>
+<h1>揀五隻唔會贏</h1><p>開跑前約 2 分鐘，喺馬會賠率頁全選、複製，再返嚟撳一下。</p>
+<div class="bar"><button id="pb" class="main">貼上賠率</button><a class="btn" href="https://bet.hkjc.com/ch/racing/wp" target="_blank" rel="noopener">開馬會賠率頁</a></div><p class="mut" id="src" role="status"></p>
 <section id="out" aria-live="polite"></section>
 <section><h2>獨贏賠率</h2><div class="grid" id="g"></div><div class="bar"><button id="clr">清除，入下一場</button></div>
-<details style="margin-top:12px"><summary>一次過貼晒</summary><p class="mut">由 1 號馬開始順次序，用空格分開；退出馬打「-」。例如：3.5 12 - 28 7.1</p><textarea id="t" rows="2" aria-label="順次序貼賠率"></textarea><div class="bar"><button id="ap">填入</button></div></details></section>
+<details id="dt" style="margin-top:12px"><summary>撳掣貼唔到？貼喺度</summary><p class="mut">可以貼馬會成頁文字，或者由 1 號馬開始順次序打賠率，用空格分開，退出馬打「-」。例如：3.5 12 - 28 7.1</p><textarea id="t" rows="2" aria-label="貼賠率文字"></textarea><div class="bar"><button id="ap">填入</button></div></details></section>
 <section><h2>幾時值得玩</h2><p class="mut">睇五隻入面最熱嗰隻嘅賠率。數字係 2019/20 至 2026/27 馬季用最終賠率計嘅結果。</p><table id="b"></table></section>
-<section><h2>點樣揀</h2><ul><li>剔走最冷嗰隻，再揀之後最冷嘅五隻。同為最冷嘅馬會一齊剔走。</li><li>2 分鐘前嘅賠率未係最終。按 20 場賽事嘅賠率變動推算，整體命中率約 83%，用最終賠率就約 85%。</li><li>「最冷」用你入嘅賠率計，最終最冷嘅馬可能會變。</li><li>過往成績唔保證將來。只供朋友之間玩。</li></ul></section>
+<section><h2>點樣揀</h2><ul><li>剔走最冷嗰隻，再揀之後最冷嘅五隻。同為最冷嘅馬會一齊剔走。</li><li>2 分鐘前嘅賠率未係最終。按 20 場賽事嘅賠率變動推算，整體命中率約 83%，用最終賠率就約 85%。</li><li>賠率由你自己喺馬會網頁複製，版權屬香港賽馬會。呢頁唔會連去馬會攞資料，亦唔會將賠率傳出去。</li><li>「最冷」用你入嘅賠率計，最終最冷嘅馬可能會變。</li><li>過往成績唔保證將來。只供朋友之間玩。</li></ul></section>
 </main><script>
 const B=[[0,10,602,.6611],[10,15,1616,.8119],[15,20,1447,.8542],[20,30,1414,.9024],[30,40,553,.9331],[40,1e9,502,.9622]];
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},pc=v=>(v*100).toFixed(1)+'%',I=[];
@@ -40,6 +41,19 @@ function go(){const s=I.map(n=>n.value.trim().replace(',','.')),o=[],bad=[];s.fo
   O.append(el('p','mut','已入 '+o.length+' 隻馬。最冷而唔揀：'+r.cold.map(x=>x.h+' 號（'+x.v+' 倍）').join('、')+'。'+(r.tie?'第五隻有同賠率：'+r.tie.map(x=>x.h).sort((a,b)=>a-b).join('、')+' 號，可以自己揀。':'')+(o.length<7?'少過 7 隻馬嘅場次未測試過。':'')))}}
  const T=$('b'),h=el('tr');['五隻中最熱','場數','全部唔贏'].forEach(x=>h.append(el('th','',x)));T.replaceChildren(h,...B.map((b,i)=>{const t=el('tr',i===band?'on':'');[(b[0]?b[1]<1e8?b[0]+' 至 '+b[1]+' 倍以下':b[0]+' 倍或以上':'低過 '+b[1]+' 倍'),b[2].toLocaleString(),pc(b[3])].forEach(x=>t.append(el('td','',x)));return t}))}
 const put=a=>{I.forEach((n,i)=>n.value=a[i]&&!/^[-–xX]$/.test(a[i])?a[i]:'');go()};
-$('clr').onclick=()=>{put([]);$('t').value='';I[0].focus()};$('ap').onclick=()=>{const a=$('t').value.trim().split(/[\s、，]+/);if(a[0])put(a)};
+$('clr').onclick=()=>{put([]);$('src').textContent='';$('t').value='';I[0].focus()};
+const N=/^\d+(\.\d+)?$/;
+function parse(x){const t=x.replace(/\u00a0/g,' ').split(/[\t\r\n]+/).map(v=>v.trim()).filter(Boolean),st=[],w=v=>v==='-'||v==='---'||(/^\d+$/.test(v||'')&&+v>=90&&+v<=150),d=v=>v==='-'||v==='---'||(/^\d+$/.test(v||'')&&+v>=1&&+v<=24);
+ t.forEach((v,i)=>{if(/^\d{1,2}$/.test(v)&&+v>=1&&t[i+1]&&!N.test(t[i+1])&&d(t[i+2])&&w(t[i+3]))st.push(i)});
+ if(st.length<2)return null;const o={};let big=0;st.forEach((i,k)=>{const n=+t[i],q=t.slice(i+4,Math.min(st[k+1]||1e9,i+9)).find(v=>N.test(v));if(n>14){big++;return}if(!(n in o))o[n]=q||''});
+ const rn=x.match(/第\s*(\d+)\s*場/),pt=x.match(/(\d{1,2})\/(\d{1,2})\s*\([^)]*\)[,，]\s*(\d{1,2}):(\d{2})/),up=x.match(/更新時間[:：]\s*(\d{1,2})\/(\d{1,2})\/\d{4}\s+(\d{1,2}):(\d{2})/);
+ return{a:Array.from({length:14},(_,i)=>o[i+1]||''),n:Object.values(o).filter(Boolean).length,out:Object.keys(o).filter(k=>!o[k]),big,rn:rn&&rn[1],pt,up}}
+function take(x){const S=$('src'),r=parse(x);if(r&&r.n){put(r.a);let m=(r.rn?'第 '+r.rn+' 場：':'')+'認到 '+r.n+' 隻馬嘅賠率。';if(r.out.length)m+=r.out.join('、')+' 號冇賠率，當退出。';
+  if(r.up)m+='賠率更新時間 '+r.up[3]+':'+r.up[4]+'。';if(r.pt&&r.up&&r.pt[1]===r.up[1]&&r.pt[2]===r.up[2]){const g=(+r.pt[3]*60+ +r.pt[4])-(+r.up[3]*60+ +r.up[4]);if(g>5)m+='距離開跑仲有 '+g+' 分鐘，臨開跑再貼一次會準啲。'}
+  if(r.big)m+='有 '+r.big+' 隻馬超過 14 號，呢頁未支援，結果唔準。';S.textContent=m;return true}
+ const a=x.trim().split(/[\s、，]+/);if(a.length>=2&&a.length<=14&&a.every(v=>N.test(v)||/^[-–xX]$/.test(v))){put(a);S.textContent='已填入 '+a.filter(v=>N.test(v)).length+' 隻馬嘅賠率。';return true}
+ if(r)put([]);S.textContent=r?'認到馬匹，但未有賠率。等馬會開售再試。':'認唔到賠率。請去馬會「獨贏 / 位置」頁，全選再複製。下面嘅資料未更新。';return false}
+$('pb').onclick=async()=>{try{take(await navigator.clipboard.readText())}catch(e){$('dt').open=true;$('t').focus();$('src').textContent='瀏覽器唔畀直接貼上。請喺下面個格長按或者右撳貼上。'}};
+$('t').addEventListener('paste',()=>setTimeout(()=>take($('t').value)));$('ap').onclick=()=>take($('t').value);
 try{put(JSON.parse(localStorage.getItem('pick5'))||[])}catch(e){go()}
 </script></body></html>
